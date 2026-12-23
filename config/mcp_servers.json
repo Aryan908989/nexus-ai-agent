@@ -1,0 +1,44 @@
+
+{
+  "servers": {
+    "filesystem": {
+      "transport": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:\\Projects\\nexus-ai-agent"
+      ]
+    },
+    "database": {
+      "transport": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "mcp_servers/database_server.py"
+      ]
+    },
+    "github": {
+      "transport": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "mcp_servers/github_server.py"
+      ]
+    },
+    "playwright": {
+      "transport": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    }
+  }
+}
